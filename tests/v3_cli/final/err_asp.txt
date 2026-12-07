@@ -1,0 +1,5 @@
+usage: img2ascii.py [-h] [-o OUT] [-w WIDTH] [--aspect ASPECT] [--invert]
+                    [--charset {classic,simple,blocks}] [--ramp RAMP]
+                    [--gamma GAMMA] [--bg {black,white}] [--color]
+                    input
+img2ascii.py: error: argument --aspect: must be > 0

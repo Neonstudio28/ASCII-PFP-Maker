@@ -1,0 +1,1 @@
+img2ascii.py: error: cannot open 'missing.png': file not found

@@ -1,0 +1,140 @@
+FAIL H5: help shows defaults 80/0.5/classic/1.0/white :: usage: img2ascii.py [-h] [-o OUT] [-w WIDTH] [--aspect ASPECT] [--invert]
+                    [--charset {classic,simple,blocks}] [--ramp RAMP]
+                    [--gamma GAMMA] [--bg {black,white}] [--color]
+                    input
+
+Convert an image to dense ASCII art.
+
+positional arguments:
+  input                 input image path
+
+options:
+  -h, --help            show this help message and exit
+  -o, --output OUT      write the art to OUT (UTF-8) instead of stdout
+  -w, --width WIDTH     output width in characters (default: 80)
+  --aspect ASPECT       character height/width ratio (default: 0.5)
+  --invert              invert brightness mapping (swap dark and light)
+  --charset {classic,simple,blocks}
+                        preset character ramp (default: classic)
+  --ramp RAMP           custom ramp, darkest to lightest (overrides --charset)
+  --gamma GAMMA         gamma applied to luminance before mapping (default:
+                        1.0)
+  --bg {black,white}    background used to flatten transparency (default:
+                        white)
+  --color               emit 24-bit ANSI colors per character
+
+FAIL P1: pipe to head -n 3 -> rc 0, no traceback, quiet stderr :: rc=0 stderr='' stdout_lines=3
+FAIL E9: edge case ok, rows<=10000, maxlen<=width: ['tiny1x1.png', '--gamma', '1e-9'] :: rc=0 rows=40 maxlen=0 width=80 stderr=''
+PERF 3000x2000 default: 0.062s (2187 bytes)
+PERF 1000x1000 --color: 0.048s (72681 bytes)
+FAIL R10: README defaults table matches help :: 
+
+====================================================================================================
+ID    STATUS CHECK
+----------------------------------------------------------------------------------------------------
+H1    PASS   --help exit 0
+H2    PASS   --help stderr empty
+H3    PASS   usage line matches contract exactly
+H4    PASS   help lists every option
+H5    FAIL   help shows defaults 80/0.5/classic/1.0/white
+      detail: usage: img2ascii.py [-h] [-o OUT] [-w WIDTH] [--aspect ASPECT] [--invert]
+                    [--charset {classic,simple,blocks}] [--ramp RAMP]
+                    [--gamma GAMMA] [--bg {black,white}] [--color]
+                    input
+
+Convert an image to dense ASCII art.
+
+positional arguments:
+  input                 input image path
+
+options:
+  -h, --help            show this help message and exit
+  -o, --output OUT      write the art to OUT (UTF-8) instead of stdout
+  -w, --width WIDTH     output width in characters (default: 80)
+  --aspect ASPECT       character height/width ratio (default: 0.5)
+  --invert              invert brightness mapping (swap dark and light)
+  --charset {classic,simple,blocks}
+                        preset character ramp (default: classic)
+  --ramp RAMP           custom ramp, darkest to lightest (overrides --charset)
+  --gamma GAMMA         gamma applied to luminance before mapping (default:
+                        1.0)
+  --bg {black,white}    background used to flatten transparency (default:
+                        white)
+  --color               emit 24-bit ANSI colors per character
+
+U1    PASS   usage error rc=2 argparse-style: []
+U2    PASS   usage error rc=2 argparse-style: ['--bogus', 'photo.jpg']
+U3    PASS   usage error rc=2 argparse-style: ['-w', '0', 'photo.jpg']
+U4    PASS   usage error rc=2 argparse-style: ['-w', '-1', 'photo.jpg']
+U5    PASS   usage error rc=2 argparse-style: ['-w', 'abc', 'photo.jpg']
+U6    PASS   usage error rc=2 argparse-style: ['--aspect', '0', 'photo.jpg']
+U7    PASS   usage error rc=2 argparse-style: ['--gamma', '0', 'photo.jpg']
+U8    PASS   usage error rc=2 argparse-style: ['--gamma', 'nan', 'photo.jpg']
+U9    PASS   usage error rc=2 argparse-style: ['--ramp', 'x', 'photo.jpg']
+U10   PASS   usage error rc=2 argparse-style: ['--charset', 'nope', 'photo.jpg']
+I1    PASS   image error rc=1 one-line clean: ['does-not-exist.png']
+I2    PASS   image error rc=1 one-line clean: ['/Users/harshit/image-to-ascii/tests/v3_cli/fixtures']
+I3    PASS   image error rc=1 one-line clean: ['/Users/harshit/image-to-ascii/tests/v3_cli/fixtures/empty.bin']
+I4    PASS   image error rc=1 one-line clean: ['/Users/harshit/image-to-ascii/tests/v3_cli/fixtures/corrupt.bin']
+I5    PASS   image error rc=1 one-line clean: ['/Users/harshit/image-to-ascii/tests/v3_cli/fixtures/locked.png']
+O1    PASS   -o stdout exactly empty
+O2    PASS   -o exit 0
+O3    PASS   -o stderr exactly one summary line
+O4    PASS   -o summary format WxH
+O5    PASS   -o summary path
+O6    PASS   -o file exists
+O7    PASS   -o file decodes as UTF-8
+O8    PASS   -o content equals stdout render
+O9    PASS   -o ends with exactly one newline
+O10   PASS   -o summary rows match file line count
+O11   PASS   --output long form works
+O12   PASS   -o nonexistent dir -> 1 clean one-line
+O13   PASS   -o read-only dir -> 1 clean one-line
+P1    FAIL   pipe to head -n 3 -> rc 0, no traceback, quiet stderr
+      detail: rc=0 stderr='' stdout_lines=3
+P2    PASS   pipe head emits exactly 3 lines
+P3    PASS   stdout redirect to file equals captured stdout
+E1    PASS   edge case ok, rows<=10000, maxlen<=width: ['tiny1x1.png']
+E2    PASS   edge case ok, rows<=10000, maxlen<=width: ['wide3x2.png']
+E3    PASS   edge case ok, rows<=10000, maxlen<=width: ['row5000x1.png']
+E4    PASS   edge case ok, rows<=10000, maxlen<=width: ['col1x5000.png']
+E5    PASS   edge case ok, rows<=10000, maxlen<=width: ['tiny1x1.png', '-w', '1']
+E6    PASS   edge case ok, rows<=10000, maxlen<=width: ['tiny1x1.png', '-w', '2000']
+E7    PASS   edge case ok, rows<=10000, maxlen<=width: ['wide3x2.png', '--aspect', '1e-9']
+E8    PASS   edge case ok, rows<=10000, maxlen<=width: ['wide3x2.png', '--aspect', '1e9']
+E9    FAIL   edge case ok, rows<=10000, maxlen<=width: ['tiny1x1.png', '--gamma', '1e-9']
+      detail: rc=0 rows=40 maxlen=0 width=80 stderr=''
+E10   PASS   edge case ok, rows<=10000, maxlen<=width: ['tiny1x1.png', '--gamma', '1e9']
+E11   PASS   edge case ok, rows<=10000, maxlen<=width: ['wide3x2.png', '--aspect', 'inf']
+E12   PASS   edge case ok, rows<=10000, maxlen<=width: ['tiny1x1.png', '--gamma', 'inf']
+E13   PASS   1x5000 default hits exactly the 10000-row cap
+E14   PASS   --aspect inf clamps to 10000 rows, exit 0
+F1    PASS   3000x2000 JPEG default width < 10 s
+F2    PASS   1000x1000 --color < 20 s
+F3    PASS   --color emits 24-bit ANSI sequences
+D1    PASS   stdout deterministic across runs
+D2    PASS   -o file deterministic across runs
+S1    PASS   no CRLF / CR in output
+S2    PASS   no trailing spaces on any line
+S3    PASS   every line <= width (60)
+S4    PASS   exactly one trailing newline
+S5    PASS   non-empty output
+R1    PASS   README command works: img2ascii.py photo.jpg
+R2    PASS   README command works: img2ascii.py photo.jpg -w 120 -o art.txt
+R3    PASS   README command works: img2ascii.py photo.jpg --invert
+R4    PASS   README command works: img2ascii.py photo.jpg --ramp @#%*+=-:. 
+R5    PASS   README command works: img2ascii.py photo.jpg --color
+R6    PASS   README command works: img2ascii.py logo.png --bg black
+R7    PASS   README -o example created art.txt
+R8    PASS   README art.txt is 120-wide UTF-8
+R9    PASS   README options table matches --help
+R10   FAIL   README defaults table matches help
+      detail: 
+R11   PASS   README says classic ramp is 70 chars
+R12   PASS   README says simple ramp is 10 chars
+R13   PASS   README ramp text equals code classic ramp
+R14   PASS   README rows formula matches actual line count
+R15   PASS   no dependency beyond Pillow (static import scan)
+R16   PASS   EXIF-rotated input renders without error (smoke)
+----------------------------------------------------------------------------------------------------
+TOTAL 76  PASS 72  FAIL 4

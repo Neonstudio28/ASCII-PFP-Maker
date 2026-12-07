@@ -1,0 +1,1 @@
+Wrote 120x45 ASCII art to art.txt

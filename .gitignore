@@ -1,0 +1,14 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Build environment and artifacts
+.venv-build/
+build/
+dist/
+
+# Generated icon assets (rebuilt by build_app.sh / make_icon.py)
+assets/

@@ -1,0 +1,107 @@
+
+== ROWS vs FORMULA ==
+portrait     w40  rows got=25  want=25  OK line-len set=[40] maxlen=40
+portrait     w80  rows got=50  want=50  OK line-len set=[80] maxlen=80
+portrait     w120 rows got=75  want=75  OK line-len set=[120] maxlen=120
+sphere       w40  rows got=20  want=20  OK line-len set=[40] maxlen=40
+sphere       w80  rows got=40  want=40  OK line-len set=[80] maxlen=80
+sphere       w120 rows got=60  want=60  OK line-len set=[120] maxlen=120
+scene        w40  rows got=13  want=13  OK line-len set=[40] maxlen=40
+scene        w80  rows got=27  want=27  OK line-len set=[80] maxlen=80
+scene        w120 rows got=40  want=40  OK line-len set=[120] maxlen=120
+checker      w40  rows got=20  want=20  OK line-len set=[35, 40] maxlen=40
+checker      w80  rows got=40  want=40  OK line-len set=[71, 73, 80] maxlen=80
+checker      w120 rows got=60  want=60  OK line-len set=[105, 106, 108, 120] maxlen=120
+color_quads  w40  rows got=20  want=20  OK line-len set=[40] maxlen=40
+color_quads  w80  rows got=40  want=40  OK line-len set=[80] maxlen=80
+color_quads  w120 rows got=60  want=60  OK line-len set=[120] maxlen=120
+real_photo   w40  rows got=12  want=12  OK line-len set=[40] maxlen=40
+real_photo   w80  rows got=24  want=24  OK line-len set=[80] maxlen=80
+real_photo   w120 rows got=36  want=36  OK line-len set=[120] maxlen=120
+
+== HISTOGRAMS (default renders) ==
+portrait  w40  distinct=55/70 top='8'  16.5%  space=  0.0% blankish=  0.0%  chars=1000
+portrait  w80  distinct=55/70 top='8'  17.8%  space=  0.0% blankish=  0.0%  chars=4000
+portrait  w120 distinct=60/70 top='8'  17.8%  space=  0.0% blankish=  0.0%  chars=9000
+sphere    w40  distinct=70/70 top=','  13.0%  space=  2.6% blankish= 19.4%  chars=800
+sphere    w80  distinct=70/70 top=','  14.2%  space=  1.5% blankish= 20.1%  chars=3200
+sphere    w120 distinct=70/70 top=','  15.1%  space=  1.0% blankish= 20.2%  chars=7200
+scene     w40  distinct=58/70 top='\'   8.8%  space=  0.0% blankish=  1.2%  chars=520
+scene     w80  distinct=62/70 top='O'   8.8%  space=  0.0% blankish=  0.9%  chars=2160
+scene     w120 distinct=63/70 top='O'  10.7%  space=  0.0% blankish=  0.6%  chars=4800
+checker   w40  distinct=12/70 top='$'  20.0%  space= 20.0% blankish= 23.2%  chars=800
+checker   w80  distinct=12/70 top='$'  20.2%  space= 20.2% blankish= 29.9%  chars=3200
+checker   w120 distinct=15/70 top='$'  31.1%  space= 31.1% blankish= 40.3%  chars=7200
+
+== LUMINANCE -> DENSITY CORRELATION (default, w80) ==
+portrait  r(index,luma)=+1.000 usedIdx=55 meanLuma[2]=8 meanLuma[56]=206 non-monotonic steps=0
+sphere    r(index,luma)=+1.000 usedIdx=70 meanLuma[0]=0 meanLuma[69]=255 non-monotonic steps=0
+scene     r(index,luma)=+1.000 usedIdx=62 meanLuma[5]=19 meanLuma[67]=247 non-monotonic steps=0
+checker   r(index,luma)=+1.000 usedIdx=12 meanLuma[0]=0 meanLuma[69]=255 non-monotonic steps=0
+
+== SPHERE ROUNDNESS (default) ==
+w40  bbox chars 34x18 rows  visual w/h=0.94 row-span=1-18  profile MAE=1.07 chars
+w80  bbox chars 66x34 rows  visual w/h=0.97 row-span=3-36  profile MAE=0.44 chars
+w120 bbox chars 100x50 rows  visual w/h=1.00 row-span=5-54  profile MAE=0.62 chars
+
+== CHECKER (8x8) BLOCK QUALITY ==
+w40  cells_ok(>=75% correct)=24/64 mean intra-cell std=9.0 gray(15..55)=20.0%
+   cell mean map (0=dark .. 9=light):
+   09090909
+   72727272
+   27272727
+   90909090
+   09090909
+   72727272
+   27272727
+   90909090
+   worst cell gx=0 gy=1 want=white mean_idx=55.1 correct_frac=0.33
+   worst cell gx=2 gy=1 want=white mean_idx=54.8 correct_frac=0.33
+   worst cell gx=4 gy=1 want=white mean_idx=54.8 correct_frac=0.33
+w80  cells_ok(>=75% correct)=64/64 mean intra-cell std=2.5 gray(15..55)=0.0%
+   cell mean map (0=dark .. 9=light):
+   09090909
+   90909090
+   09090909
+   90909090
+   09090909
+   90909090
+   09090909
+   90909090
+   worst cell gx=2 gy=1 want=white mean_idx=66.2 correct_frac=0.92
+   worst cell gx=4 gy=1 want=white mean_idx=66.2 correct_frac=0.92
+   worst cell gx=6 gy=1 want=white mean_idx=66.2 correct_frac=0.92
+w120 cells_ok(>=75% correct)=64/64 mean intra-cell std=6.5 gray(15..55)=6.7%
+   cell mean map (0=dark .. 9=light):
+   18181818
+   90909090
+   09090909
+   81818181
+   18181818
+   90909090
+   09090909
+   81818181
+   worst cell gx=2 gy=3 want=white mean_idx=63.8 correct_frac=0.86
+   worst cell gx=4 gy=3 want=white mean_idx=63.8 correct_frac=0.86
+   worst cell gx=6 gy=3 want=white mean_idx=63.8 correct_frac=0.86
+
+== INVERT vs DEFAULT on DARK TERMINAL model ==
+portrait  w80        r(displayed_luma_dark_term, source_luma)=-1.000
+portrait  w80_invert r(displayed_luma_dark_term, source_luma)=+1.000
+scene     w80        r(displayed_luma_dark_term, source_luma)=-1.000
+scene     w80_invert r(displayed_luma_dark_term, source_luma)=+1.000
+invert portrait: spaces=0 space mean luma=nan, non-space mean=59
+
+== COLOR (color_quads, w80) ==
+stripped == plain: True
+TL red     n= 800 mean_ansi=(219, 30, 31) source=(220, 30, 30) dist=1.4
+TR green   n= 800 mean_ansi=(31, 200, 40) source=(30, 200, 40) dist=1.0
+BL blue    n= 800 mean_ansi=(31, 60, 219) source=(30, 60, 220) dist=1.4
+BR yellow  n= 800 mean_ansi=(239, 220, 20) source=(240, 220, 20) dist=1.0
+escapes=6400 colored_spaces=0 nonspace_plain=3200
+
+== SMOOTHNESS / BANDING (sphere w80, center row) ==
+row 10: runs=49 maxrun=10 distinct=33
+row 20: runs=53 maxrun=8 distinct=35
+row 30: runs=48 maxrun=11 distinct=32
+sphere w80 distinct chars=70 top5=[(',', 454), ("'", 294), ('`', 281), ('"', 254), ('^', 220)]
