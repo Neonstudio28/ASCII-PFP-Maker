@@ -126,6 +126,32 @@ PNG exactly. Export with **Save…**:
 
 **Copy** puts the plain text on the clipboard.
 
+## AI agents (Claude Code, Codex, OpenCode, ...)
+
+The repo ships agent instructions - **`AGENTS.md`** (the cross-agent
+convention), **`CLAUDE.md`** for Claude Code, and a Claude Code skill at
+**`.claude/skills/ascii-pfp/SKILL.md`**. A headless CLI with the reference PFP
+defaults is available too, so agents can render without opening the GUI:
+
+```sh
+python3 ascii_pfp.py photo.jpg                  # text art, 50 cols, black bg
+python3 ascii_pfp.py photo.jpg -w 60 --png pfp.png
+```
+
+Wire it into the AI agents installed on this machine with:
+
+```sh
+./install_agent.sh             # installs the `ascii-pfp` command only
+./install_agent.sh --claude    # + Claude Code skill
+./install_agent.sh --codex     # + Codex global instructions
+./install_agent.sh --opencode  # + OpenCode global instructions
+./install_agent.sh --all       # everything above
+./install_agent.sh --uninstall # remove what it installed
+```
+
+`--agents DIR` writes the same instructions block into `DIR/AGENTS.md` for any
+other agent. The `ascii-pfp` command is installed to `~/.local/bin`.
+
 ## Options
 
 | Option | Default | Description |

@@ -6,6 +6,7 @@ __pycache__/
 *.py[cod]
 
 # Build environment and artifacts
+.venv/
 .venv-build/
 build/
 dist/
